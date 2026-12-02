@@ -34,6 +34,8 @@
   .name { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
   .role { font-size: 1.15rem; color: var(--muted); margin: 10px 0 0; }
   .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 500; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; }
+  .photo { width: 140px; height: auto; aspect-ratio: 7 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); flex: none; }
   .results { margin: 44px 0 0; padding: 0; list-style: none; max-width: 40rem; }
   .results li { font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; padding: 16px 0; border-top: 1px solid var(--rule); }
   .results li:last-child { border-bottom: 1px solid var(--rule); }
@@ -86,6 +88,8 @@
 
   @media (max-width: 720px) {
     .wrap { padding: 36px 18px 56px; }
+    .top { flex-direction: column-reverse; gap: 18px; }
+    .photo { width: 96px; }
     .stage { grid-template-columns: 1fr; }
     .when { text-align: left; padding: 0 0 4px 30px; }
     .when strong { display: inline; margin-right: 8px; }
@@ -111,14 +115,19 @@
 <div class="wrap">
 
 <header>
-  <h1 class="name">Kharthigeyan Satyamurthy</h1>
-  <p class="role">Data platform and infrastructure engineer in Bengaluru, India</p>
-  <ul class="links">
-    <li><a href="https://www.linkedin.com/in/kharthigeyan/">LinkedIn</a></li>
-    <li><a href="https://github.com/kharthigeyan">GitHub</a></li>
-    <li><a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">Credly badges</a></li>
-    <li>Contact via LinkedIn</li>
-  </ul>
+  <div class="top">
+    <div>
+      <h1 class="name">Kharthigeyan Satyamurthy</h1>
+      <p class="role">Data platform and infrastructure engineer in Bengaluru, India</p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/kharthigeyan/">LinkedIn</a></li>
+        <li><a href="https://github.com/kharthigeyan">GitHub</a></li>
+        <li><a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">Credly badges</a></li>
+        <li>Contact via LinkedIn</li>
+      </ul>
+    </div>
+    <img class="photo" src="assets/photo.jpg" width="140" height="180" alt="Portrait of Kharthigeyan Satyamurthy">
+  </div>
 
   <ul class="results" aria-label="Selected results">
     <li>Moved about <b>1,200 Redis databases</b> to AWS ElastiCache with no SEV1 incidents.</li>
