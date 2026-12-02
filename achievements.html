@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achievements | Kharthigeyan Satyamurthy</title>
+<meta name="description" content="Year-by-year career achievements of Kharthigeyan Satyamurthy in data platform engineering.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f4f6f8; --ink: #101c27; --muted: #52616f; --rule: #d5dce2;
+    --accent: #1f3fd1; --live: #c77700; --wash: #e9edf5;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0d141b; --ink: #e6ecf1; --muted: #93a1ae; --rule: #243342;
+      --accent: #8fa6ff; --live: #f2b44a; --wash: #16212c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 5; }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 24px 72px; }
+
+  /* Hero */
+  .name { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+  .role { font-size: 1.15rem; color: var(--muted); margin: 10px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 500; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; }
+  .photo { width: 140px; height: auto; aspect-ratio: 7 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); flex: none; }
+  .results { margin: 44px 0 0; padding: 0; list-style: none; max-width: 40rem; }
+  .results li { font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; padding: 16px 0; border-top: 1px solid var(--rule); }
+  .results li:last-child { border-bottom: 1px solid var(--rule); }
+  .results b { font-weight: 600; color: var(--accent); }
+  .intro { max-width: 40rem; color: var(--muted); margin: 24px 0 0; }
+
+  /* Sections */
+  section { margin-top: 64px; }
+  h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; }
+
+  /* Career lineage */
+  .stages { margin: 0; padding: 0; list-style: none; }
+  .stage { display: grid; grid-template-columns: 9rem 1fr; gap: 0 28px; }
+  .when { text-align: right; padding-top: 2px; color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+  .when strong { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
+  .body { position: relative; border-left: 2px solid var(--rule); padding: 0 0 40px 28px; }
+  .stage:last-child .body { padding-bottom: 0; border-left-color: transparent; }
+  .body::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+  .stage.now .body::before { background: var(--live); border-color: var(--live); box-shadow: 0 0 0 5px color-mix(in srgb, var(--live) 22%, transparent); }
+  .stage h3 { font-size: 1.12rem; font-weight: 600; margin: 0; line-height: 1.35; letter-spacing: -0.01em; }
+  .where { color: var(--muted); margin: 2px 0 10px; font-size: 0.95rem; }
+  .stage ul { margin: 0; padding-left: 1.1rem; }
+  .stage li { margin: 5px 0; max-width: 42rem; }
+  .stage p { margin: 0; max-width: 42rem; }
+
+  /* Skills */
+  .matrix { display: grid; grid-template-columns: 12rem 1fr; margin: 0; border-top: 1px solid var(--rule); }
+  .matrix dt, .matrix dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .matrix dt { font-weight: 600; padding-right: 16px; }
+  .matrix dd { color: var(--ink); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+  .skills li { display: inline-flex; align-items: center; gap: 7px; }
+  .ico { display: inline-block; width: 1.15em; height: 1.15em; flex: none; background: currentColor; color: var(--muted);
+    -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* Certifications */
+  .ledger { border-top: 1px solid var(--rule); }
+  .cert { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .cert h3 { font-size: 1.02rem; font-weight: 600; margin: 0; }
+  .cert .meta { color: var(--muted); font-size: 0.93rem; grid-column: 1; }
+  .cert .verify { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 500; }
+  .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--live); margin-right: 9px; vertical-align: 1px; }
+  .history { color: var(--muted); font-size: 0.93rem; margin-top: 14px; max-width: 46rem; }
+  .history strong { color: var(--ink); font-weight: 600; }
+
+  .edu h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+  .edu p { margin: 2px 0 0; color: var(--muted); }
+
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 36px 18px 56px; }
+    .top { flex-direction: column-reverse; gap: 18px; }
+    .photo { width: 96px; }
+    .stage { grid-template-columns: 1fr; }
+    .when { text-align: left; padding: 0 0 4px 30px; }
+    .when strong { display: inline; margin-right: 8px; }
+    .matrix { grid-template-columns: 1fr; }
+    .matrix dt { border-bottom: 0; padding-bottom: 0; }
+    .cert { grid-template-columns: 1fr; }
+    .cert .verify { grid-column: 1; grid-row: auto; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 10.5pt; }
+    .wrap { padding: 0; max-width: none; }
+    a { color: #000; text-decoration: none; }
+    footer, .skip { display: none; }
+    section { margin-top: 28px; }
+    .stage { break-inside: avoid; }
+    .ico { color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .results li { font-size: 13pt; padding: 8px 0; }
+  }
+  .nav { display: flex; gap: 22px; margin: 0 0 40px; padding: 0 0 14px; border-bottom: 1px solid var(--rule); font-weight: 500; }
+  .nav a[aria-current="page"] { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--live); padding-bottom: 12px; }
+  .year { display: grid; grid-template-columns: 6rem 1fr; gap: 0 24px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .year:last-child { border-bottom: 1px solid var(--rule); }
+  .year .y { color: var(--muted); font-weight: 600; }
+  .year h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+  .year p { margin: 2px 0 0; color: var(--muted); max-width: 42rem; }
+  .books { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+  .books li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .books .t { font-weight: 600; }
+  .books .a { color: var(--muted); }
+  .books .n { margin: 4px 0 0; max-width: 42rem; }
+  .empty { color: var(--muted); }
+  @media (max-width: 720px) { .year { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav" aria-label="Pages">
+  <a href="index.html">Resume</a>
+  <a href="achievements.html" aria-current="page">Achievements</a>
+  <a href="books.html">Books</a>
+</nav>
+
+<header>
+  <h1 class="name">Achievements</h1>
+  <p class="role">What I have shipped, by year.</p>
+</header>
+
+
+
+
+
+<section id="achievements">
+  <h2>Achievements</h2>
+  <div>
+    <div class="year"><div class="y">2026</div><div><h3>SnowPro Core certified</h3><p>Snowflake, valid Feb 2026 to Feb 2028.</p></div></div>
+    <div class="year"><div class="y">2025</div><div><h3>Confluent Certified Developer for Apache Kafka</h3><p>Valid Mar 2025 to Mar 2027.</p></div></div>
+    <div class="year"><div class="y">2023–25</div><div><h3>Cut Airflow (MWAA) cost by 24%</h3><p>Tuned configuration and disabled custom metrics at ZoomInfo, and built the Datadog monitoring setup from scratch.</p></div></div>
+    <div class="year"><div class="y">2021</div><div><h3>Featured in the AWS re:Invent ElastiCache session</h3><p>Moved about 1,200 Redis databases from on-premises to AWS ElastiCache with no SEV1 incidents, as one of a two-engineer team.</p></div></div>
+    <div class="year"><div class="y">2013–22</div><div><h3>Cut a daily ML job from 7 hours to 1.5</h3><p>Moved the international marketing team from Teradata to Hadoop Hive.</p></div></div>
+  </div>
+</section>
+
+<footer>Last updated December 2026. <a href="index.html">Back to resume</a>.</footer>
+</div>
+</body>
+</html>
+
+

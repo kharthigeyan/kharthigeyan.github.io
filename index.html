@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -36,6 +36,8 @@
   .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 500; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; }
   .photo { width: 140px; height: auto; aspect-ratio: 7 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); flex: none; }
+  .nav { display: flex; gap: 22px; margin: 0 0 40px; padding: 0 0 14px; border-bottom: 1px solid var(--rule); font-weight: 500; }
+  .nav a[aria-current="page"] { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--live); padding-bottom: 12px; }
   .results { margin: 44px 0 0; padding: 0; list-style: none; max-width: 40rem; }
   .results li { font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; padding: 16px 0; border-top: 1px solid var(--rule); }
   .results li:last-child { border-bottom: 1px solid var(--rule); }
@@ -102,7 +104,7 @@
     body { background: #fff; color: #000; font-size: 10.5pt; }
     .wrap { padding: 0; max-width: none; }
     a { color: #000; text-decoration: none; }
-    footer, .skip { display: none; }
+    footer, .skip, .nav { display: none; }
     section { margin-top: 28px; }
     .stage { break-inside: avoid; }
     .ico { color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -113,6 +115,11 @@
 <body>
 <a class="skip" href="#experience">Skip to experience</a>
 <div class="wrap">
+<nav class="nav" aria-label="Pages">
+  <a href="index.html" aria-current="page">Resume</a>
+  <a href="achievements.html">Achievements</a>
+  <a href="books.html">Books</a>
+</nav>
 
 <header>
   <div class="top">
@@ -295,3 +302,5 @@
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </body>
 </html>
+
+
