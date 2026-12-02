@@ -5,188 +5,284 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kharthigeyan Satyamurthy | Data Platform Engineer</title>
 <meta name="description" content="Resume of Kharthigeyan Satyamurthy: data platform and infrastructure engineer with 15+ years across Teradata, Hadoop, Redis, Snowflake, Kafka, Terraform and AWS. Based in Bengaluru, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbfbf9; --card: #ffffff; --ink: #1c2330; --muted: #5a6472; --line: #e3e6ea;
-    --accent: #0b5cad; --accent-soft: #e8f1fb; --chip: #eef1f5;
+    --paper: #f4f6f8; --ink: #101c27; --muted: #52616f; --rule: #d5dce2;
+    --accent: #1f3fd1; --live: #c77700; --wash: #e9edf5;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #11151c; --card: #181d26; --ink: #e8ebf0; --muted: #9aa4b2; --line: #2a313d;
-      --accent: #6db3f2; --accent-soft: #1b2a3b; --chip: #232a36;
+      --paper: #0d141b; --ink: #e6ecf1; --muted: #93a1ae; --rule: #243342;
+      --accent: #8fa6ff; --live: #f2b44a; --wash: #16212c;
     }
   }
   * { box-sizing: border-box; }
-  html { color-scheme: light dark; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  html { color-scheme: light dark; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; z-index: 5; }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 56px 24px 72px; }
+
+  /* Hero */
+  .name { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+  .role { font-size: 1.15rem; color: var(--muted); margin: 10px 0 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; font-weight: 500; }
+  .results { margin: 44px 0 0; padding: 0; list-style: none; max-width: 40rem; }
+  .results li { font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; padding: 16px 0; border-top: 1px solid var(--rule); }
+  .results li:last-child { border-bottom: 1px solid var(--rule); }
+  .results b { font-weight: 600; color: var(--accent); }
+  .intro { max-width: 40rem; color: var(--muted); margin: 24px 0 0; }
+
+  /* Sections */
+  section { margin-top: 64px; }
+  h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px; }
+
+  /* Career lineage */
+  .stages { margin: 0; padding: 0; list-style: none; }
+  .stage { display: grid; grid-template-columns: 9rem 1fr; gap: 0 28px; }
+  .when { text-align: right; padding-top: 2px; color: var(--muted); font-size: 0.92rem; line-height: 1.35; }
+  .when strong { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
+  .body { position: relative; border-left: 2px solid var(--rule); padding: 0 0 40px 28px; }
+  .stage:last-child .body { padding-bottom: 0; border-left-color: transparent; }
+  .body::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+  .stage.now .body::before { background: var(--live); border-color: var(--live); box-shadow: 0 0 0 5px color-mix(in srgb, var(--live) 22%, transparent); }
+  .stage h3 { font-size: 1.12rem; font-weight: 600; margin: 0; line-height: 1.35; letter-spacing: -0.01em; }
+  .where { color: var(--muted); margin: 2px 0 10px; font-size: 0.95rem; }
+  .stage ul { margin: 0; padding-left: 1.1rem; }
+  .stage li { margin: 5px 0; max-width: 42rem; }
+  .stage p { margin: 0; max-width: 42rem; }
+
+  /* Skills */
+  .matrix { display: grid; grid-template-columns: 12rem 1fr; margin: 0; border-top: 1px solid var(--rule); }
+  .matrix dt, .matrix dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .matrix dt { font-weight: 600; padding-right: 16px; }
+  .matrix dd { color: var(--ink); }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+  .skills li { display: inline-flex; align-items: center; gap: 7px; }
+  .ico { display: inline-block; width: 1.15em; height: 1.15em; flex: none; background: currentColor; color: var(--muted);
+    -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+
+  /* Certifications */
+  .ledger { border-top: 1px solid var(--rule); }
+  .cert { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: baseline; }
+  .cert h3 { font-size: 1.02rem; font-weight: 600; margin: 0; }
+  .cert .meta { color: var(--muted); font-size: 0.93rem; grid-column: 1; }
+  .cert .verify { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 500; }
+  .live { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--live); margin-right: 9px; vertical-align: 1px; }
+  .history { color: var(--muted); font-size: 0.93rem; margin-top: 14px; max-width: 46rem; }
+  .history strong { color: var(--ink); font-weight: 600; }
+
+  .edu h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
+  .edu p { margin: 2px 0 0; color: var(--muted); }
+
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 36px 18px 56px; }
+    .stage { grid-template-columns: 1fr; }
+    .when { text-align: left; padding: 0 0 4px 30px; }
+    .when strong { display: inline; margin-right: 8px; }
+    .matrix { grid-template-columns: 1fr; }
+    .matrix dt { border-bottom: 0; padding-bottom: 0; }
+    .cert { grid-template-columns: 1fr; }
+    .cert .verify { grid-column: 1; grid-row: auto; }
   }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
-  header { margin-bottom: 28px; }
-  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.95rem; }
-  .links span { color: var(--muted); }
-  section { margin-top: 32px; }
-  h2 {
-    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);
-    margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
-  }
-  p { margin: 0 0 10px; }
-  .job { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
-  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
-  .job h3 { font-size: 1.05rem; margin: 0; }
-  .job .when { color: var(--muted); font-size: 0.9rem; }
-  .job .where { color: var(--muted); font-size: 0.92rem; margin: 2px 0 8px; }
-  ul { margin: 6px 0 0; padding-left: 20px; }
-  li { margin: 4px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-  .box h3 { font-size: 0.95rem; margin: 0 0 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .chips li { margin: 0; background: var(--chip); border-radius: 999px; padding: 2px 10px; font-size: 0.85rem; }
-  .cert { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  .cert:last-child { border-bottom: 0; }
-  .cert .meta { color: var(--muted); font-size: 0.9rem; }
-  .tag { background: var(--accent-soft); color: var(--accent); border-radius: 6px; padding: 1px 8px; font-size: 0.78rem; margin-left: 6px; white-space: nowrap; }
-  .small { color: var(--muted); font-size: 0.88rem; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
   @media print {
-    body { background: #fff; color: #000; font-size: 11pt; }
+    body { background: #fff; color: #000; font-size: 10.5pt; }
     .wrap { padding: 0; max-width: none; }
-    .job, .box { border: 0; padding: 0; background: none; }
-    a { color: #000; }
-    footer { display: none; }
+    a { color: #000; text-decoration: none; }
+    footer, .skip { display: none; }
+    section { margin-top: 28px; }
+    .stage { break-inside: avoid; }
+    .ico { color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .results li { font-size: 13pt; padding: 8px 0; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#experience">Skip to experience</a>
 <div class="wrap">
 
 <header>
-  <h1>Kharthigeyan Satyamurthy</h1>
-  <p class="role">Data Platform &amp; Infrastructure Engineer · Bengaluru, India</p>
-  <div class="links">
-    <a href="https://www.linkedin.com/in/kharthigeyan/">LinkedIn</a>
-    <a href="https://github.com/kharthigeyan">GitHub</a>
-    <a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">Credly badges</a>
-    <span>Contact via LinkedIn</span>
-  </div>
+  <h1 class="name">Kharthigeyan Satyamurthy</h1>
+  <p class="role">Data platform and infrastructure engineer in Bengaluru, India</p>
+  <ul class="links">
+    <li><a href="https://www.linkedin.com/in/kharthigeyan/">LinkedIn</a></li>
+    <li><a href="https://github.com/kharthigeyan">GitHub</a></li>
+    <li><a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">Credly badges</a></li>
+    <li>Contact via LinkedIn</li>
+  </ul>
+
+  <ul class="results" aria-label="Selected results">
+    <li>Moved about <b>1,200 Redis databases</b> to AWS ElastiCache with no SEV1 incidents.</li>
+    <li>Cut a daily ML job from <b>7 hours to 1.5</b> by moving a marketing team from Teradata to Hadoop Hive.</li>
+    <li>Cut Airflow (MWAA) cost by <b>24%</b> and built Datadog monitoring from scratch.</li>
+  </ul>
+  <p class="intro">
+    15+ years running and modernising data platforms at scale: Teradata, Hadoop, Redis, Snowflake, Kafka and Airflow,
+    on-premises and in AWS and GCP. I document hard-won operational knowledge so teams can run without heroics.
+    I have led a data engineering team and worked as a principal platform engineer.
+  </p>
 </header>
 
-<section>
-  <h2>Summary</h2>
-  <p>
-    Engineer with 15+ years running and modernising data platforms at scale: Teradata, Hadoop, Redis,
-    Snowflake, Kafka and Airflow, on-premises and in AWS and GCP. Known for cost-saving migrations,
-    performance tuning, monitoring, and for documenting hard-won operational knowledge so teams can run
-    without heroics. Has led a data engineering team and worked as a principal platform engineer.
-  </p>
+<main>
+<section id="experience" aria-labelledby="h-exp">
+  <h2 id="h-exp">Experience</h2>
+  <ol class="stages">
+
+    <li class="stage now">
+      <div class="when"><strong>Feb 2025</strong>to present</div>
+      <div class="body">
+        <h3>Software Development Engineer III</h3>
+        <div class="where">Groupon Shared Services, Whitefield, Bengaluru</div>
+        <p>Works on Groupon's Kafka and message bus (Mbus) platform.</p>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="when"><strong>Sep 2023</strong>to Jan 2025</div>
+      <div class="body">
+        <h3>Principal Data Platform Engineer</h3>
+        <div class="where">ZoomInfo, remote</div>
+        <ul>
+          <li>Built the Datadog monitoring setup from scratch.</li>
+          <li>Set up Confluent Cloud Kafka with schema registry and moved event streams over from Amplitude.</li>
+          <li>Cut Airflow (MWAA) cost by 24% by tuning configuration and disabling custom metrics.</li>
+          <li>Managed Snowflake tags and data masking with Terraform; helped move Terraform Cloud to env0; ran a Fivetran to Airbyte proof of concept.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="when"><strong>Oct 2022</strong>to Sep 2023</div>
+      <div class="body">
+        <h3>Data Engineering Manager</h3>
+        <div class="where">NULogic, remote</div>
+        <ul>
+          <li>Built the data engineering team that took on ETL operations for a banking client's India operations.</li>
+          <li>Migrated data to Snowflake using data shares, applied column masking, and retired a licensed tool (TextPipe) to save licence cost.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="when"><strong>Sep 2013</strong>to Sep 2022</div>
+      <div class="body">
+        <h3>Teradata DBA, then Hadoop Administrator, then Senior Database Engineer</h3>
+        <div class="where">Groupon, Chennai and Dublin</div>
+        <ul>
+          <li>Migrated an on-premises Redis fleet (about 1,200 databases) to AWS ElastiCache as one of a two-engineer team, with no SEV1 incidents during the move. Featured in the AWS re:Invent 2021 ElastiCache session.</li>
+          <li>Ran a proof of concept for the ElastiCache data tier that was estimated to save about $400,000 a year.</li>
+          <li>Moved the international marketing team from Teradata to Hadoop Hive, and cut a daily ML job from 7 hours to 1.5.</li>
+          <li>Migrated Hadoop from Cloudera CDH to Hortonworks HDP; converted Hive external tables from CSV to ORC and Parquet.</li>
+          <li>Tuned Teradata with compression, statistics automation and capacity planning; wrote runbooks and trained users on query tuning.</li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="stage">
+      <div class="when"><strong>Aug 2010</strong>to Sep 2013</div>
+      <div class="body">
+        <h3>Technology Consultant I</h3>
+        <div class="where">Hewlett-Packard, Chennai, Teradata DBA</div>
+        <ul>
+          <li>Tuned a 36-hour production query to 20 minutes for a telecom client.</li>
+          <li>Introduced Teradata dictionary compression (27% disk saving) and automated ETL job monitoring.</li>
+        </ul>
+      </div>
+    </li>
+
+  </ol>
 </section>
 
-<section>
-  <h2>Experience</h2>
-
-  <div class="job">
-    <div class="job-head"><h3>Software Development Engineer III</h3><span class="when">Feb 2025 – Present</span></div>
-    <div class="where">Groupon · Whitefield, Bengaluru</div>
-    <p>Returned to Groupon to work on its data and platform engineering.</p>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Principal Data Platform Engineer</h3><span class="when">Sep 2023 – Jan 2025</span></div>
-    <div class="where">ZoomInfo · Remote</div>
-    <ul>
-      <li>Built the Datadog monitoring setup from scratch.</li>
-      <li>Set up Confluent Cloud Kafka with schema registry and moved event streams over from Amplitude.</li>
-      <li>Cut Airflow (MWAA) cost by 24% by tuning configuration and disabling custom metrics.</li>
-      <li>Managed Snowflake tags and data masking with Terraform; helped move Terraform Cloud to env0; ran a Fivetran to Airbyte proof of concept.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Data Engineering Manager</h3><span class="when">Oct 2022 – Sep 2023</span></div>
-    <div class="where">NULogic · Remote</div>
-    <ul>
-      <li>Built the data engineering team that took on ETL operations for a banking client's India operations.</li>
-      <li>Migrated data to Snowflake using data shares, applied column masking, and retired a licensed tool (TextPipe) to save licence cost.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Teradata DBA → Hadoop Administrator → Senior Database Engineer</h3><span class="when">Sep 2013 – Sep 2022</span></div>
-    <div class="where">Groupon · Chennai and Dublin</div>
-    <ul>
-      <li>Migrated an on-premises Redis fleet (about 1,200 databases) to AWS ElastiCache as one of a two-engineer team, with no SEV1 incidents during the move. Featured in the AWS re:Invent 2021 ElastiCache session.</li>
-      <li>Ran a proof of concept for the ElastiCache data tier that was estimated to save about $400,000 a year.</li>
-      <li>Moved the international marketing team from Teradata to Hadoop Hive, and cut a daily ML job from 7 hours to 1.5.</li>
-      <li>Migrated Hadoop from Cloudera CDH to Hortonworks HDP; converted Hive external tables from CSV to ORC and Parquet.</li>
-      <li>Tuned Teradata with compression, statistics automation and capacity planning; wrote runbooks and trained users on query tuning.</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-head"><h3>Technology Consultant I</h3><span class="when">Aug 2010 – Sep 2013</span></div>
-    <div class="where">Hewlett-Packard · Chennai · Teradata DBA</div>
-    <ul>
-      <li>Tuned a 36-hour production query to 20 minutes for a telecom client.</li>
-      <li>Introduced Teradata dictionary compression (27% disk saving) and automated ETL job monitoring.</li>
-    </ul>
-  </div>
+<section aria-labelledby="h-skills">
+  <h2 id="h-skills">Skills</h2>
+  <dl class="matrix">
+    <dt>Data platforms</dt><dd><ul class="skills">
+      <li><i class="ico" style="--i:url(assets/icons/teradata.svg)"></i>Teradata</li>
+      <li><i class="ico" style="--i:url(assets/icons/apachehadoop.svg)"></i>Hadoop</li>
+      <li><i class="ico" style="--i:url(assets/icons/apachehive.svg)"></i>Hive</li>
+      <li><i class="ico" style="--i:url(assets/icons/apachespark.svg)"></i>Spark SQL</li>
+      <li><i class="ico" style="--i:url(assets/icons/presto.svg)"></i>Presto</li>
+      <li><i class="ico" style="--i:url(assets/icons/snowflake.svg)"></i>Snowflake</li>
+      <li><i class="ico" style="--i:url(assets/icons/databricks.svg)"></i>Databricks</li>
+      <li><i class="ico" style="--i:url(assets/icons/duckdb.svg)"></i>DuckDB</li>
+      <li><i class="ico" style="--i:url(assets/icons/ladybugdb.svg)"></i>LadybugDB</li>
+      <li><i class="ico" style="--i:url(assets/icons/redis.svg)"></i>Redis</li>
+      <li><i class="ico" style="--i:url(assets/icons/postgresql.svg)"></i>Postgres</li>
+      <li><i class="ico" style="--i:url(assets/icons/mysql.svg)"></i>MySQL</li>
+    </ul></dd>
+    <dt>Streaming and orchestration</dt><dd><ul class="skills">
+      <li><i class="ico" style="--i:url(assets/icons/apachekafka.svg)"></i>Kafka</li>
+      <li>Confluent Cloud</li>
+      <li><i class="ico" style="--i:url(assets/icons/apacheairflow.svg)"></i>Airflow (MWAA)</li>
+      <li>Fivetran</li>
+      <li><i class="ico" style="--i:url(assets/icons/airbyte.svg)"></i>Airbyte</li>
+    </ul></dd>
+    <dt>Cloud and infrastructure</dt><dd><ul class="skills">
+      <li>AWS</li>
+      <li><i class="ico" style="--i:url(assets/icons/googlecloud.svg)"></i>GCP</li>
+      <li><i class="ico" style="--i:url(assets/icons/terraform.svg)"></i>Terraform</li>
+      <li><i class="ico" style="--i:url(assets/icons/ansible.svg)"></i>Ansible</li>
+      <li><i class="ico" style="--i:url(assets/icons/kubernetes.svg)"></i>Kubernetes</li>
+      <li><i class="ico" style="--i:url(assets/icons/helm.svg)"></i>Helm</li>
+      <li><i class="ico" style="--i:url(assets/icons/docker.svg)"></i>Docker</li>
+      <li><i class="ico" style="--i:url(assets/icons/linux.svg)"></i>Linux</li>
+    </ul></dd>
+    <dt>Observability</dt><dd><ul class="skills">
+      <li><i class="ico" style="--i:url(assets/icons/datadog.svg)"></i>Datadog</li>
+      <li>Wavefront</li>
+      <li>CloudWatch</li>
+      <li>Nagios</li>
+    </ul></dd>
+    <dt>Languages</dt><dd><ul class="skills">
+      <li><i class="ico" style="--i:url(assets/icons/python.svg)"></i>Python</li>
+      <li>SQL</li>
+      <li><i class="ico" style="--i:url(assets/icons/gnubash.svg)"></i>Bash</li>
+    </ul></dd>
+    <dt>Practice</dt><dd>SQL tuning, cost optimisation, incident management, data governance, mentoring and hiring</dd>
+  </dl>
 </section>
 
-<section>
-  <h2>Skills</h2>
-  <div class="grid">
-    <div class="box"><h3>Data platforms</h3>
-      <ul class="chips"><li>Teradata</li><li>Hadoop / Hive</li><li>Spark SQL</li><li>Presto</li><li>Snowflake</li><li>Databricks</li><li>Redis</li><li>Postgres</li><li>MySQL</li></ul></div>
-    <div class="box"><h3>Streaming &amp; orchestration</h3>
-      <ul class="chips"><li>Kafka</li><li>Confluent Cloud</li><li>Airflow (MWAA)</li><li>Fivetran</li><li>Airbyte</li></ul></div>
-    <div class="box"><h3>Cloud &amp; infrastructure</h3>
-      <ul class="chips"><li>AWS</li><li>GCP</li><li>Terraform</li><li>Ansible</li><li>Kubernetes</li><li>Helm</li><li>Docker</li><li>Linux</li></ul></div>
-    <div class="box"><h3>Observability</h3>
-      <ul class="chips"><li>Datadog</li><li>Wavefront</li><li>CloudWatch</li><li>Nagios</li></ul></div>
-    <div class="box"><h3>Languages</h3>
-      <ul class="chips"><li>Python</li><li>SQL</li><li>Bash</li></ul></div>
-    <div class="box"><h3>Practice</h3>
-      <ul class="chips"><li>SQL tuning</li><li>Cost optimisation</li><li>Incident management</li><li>Data governance</li><li>Mentoring &amp; hiring</li></ul></div>
-  </div>
-</section>
-
-<section>
-  <h2>Certifications</h2>
-  <div class="box">
+<section aria-labelledby="h-cert">
+  <h2 id="h-cert">Certifications</h2>
+  <div class="ledger">
     <div class="cert">
-      <div><strong>SnowPro Core</strong> <span class="tag">Active</span><div class="meta">Snowflake · Feb 2026 – Feb 2028</div></div>
-      <a href="https://achieve.snowflake.com/53795ba7-3e8e-4b94-8a21-69780b14d77d">Verify</a>
+      <h3><span class="live" aria-hidden="true"></span>SnowPro Core <span class="sr">(active)</span></h3>
+      <div class="meta">Snowflake, Feb 2026 to Feb 2028</div>
+      <a class="verify" href="https://achieve.snowflake.com/53795ba7-3e8e-4b94-8a21-69780b14d77d">Verify</a>
     </div>
     <div class="cert">
-      <div><strong>Confluent Certified Developer for Apache Kafka</strong> <span class="tag">Active</span><div class="meta">Confluent · Mar 2025 – Mar 2027</div></div>
-      <a href="https://certificates.confluent.io/a8256757-c45f-4d60-9d05-8c2ec565342c#acc.oxlez1iV">Verify</a>
+      <h3><span class="live" aria-hidden="true"></span>Confluent Certified Developer for Apache Kafka <span class="sr">(active)</span></h3>
+      <div class="meta">Confluent, Mar 2025 to Mar 2027</div>
+      <a class="verify" href="https://certificates.confluent.io/a8256757-c45f-4d60-9d05-8c2ec565342c#acc.oxlez1iV">Verify</a>
     </div>
     <div class="cert">
-      <div><strong>Generative AI Leader</strong> <span class="tag">Active</span><div class="meta">Google Cloud · Jan 2026 – Jan 2029</div></div>
-      <a href="https://www.credly.com/badges/34177533-9ac0-454b-9678-f2fedecf5cde/public_url">Verify</a>
-    </div>
-    <div class="cert">
-      <div><strong>Earlier certifications</strong><div class="meta">AWS Solutions Architect, SysOps and Cloud Practitioner · CKAD · Terraform Associate · Teradata 12 Certified Professional and Technical Specialist · Red Hat RHCSA / RHCE · Redis Certified Developer · Neo4j Professional</div></div>
-      <a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">Credly</a>
+      <h3><span class="live" aria-hidden="true"></span>Generative AI Leader <span class="sr">(active)</span></h3>
+      <div class="meta">Google Cloud, Jan 2026 to Jan 2029</div>
+      <a class="verify" href="https://www.credly.com/badges/34177533-9ac0-454b-9678-f2fedecf5cde/public_url">Verify</a>
     </div>
   </div>
-  <p class="small" style="margin-top:8px">Earlier certifications are listed for history; some have since expired.</p>
+  <p class="history"><strong>Earlier, some now expired:</strong> AWS Solutions Architect, SysOps and Cloud Practitioner; CKAD; Terraform Associate; Teradata 12 Certified Professional and Technical Specialist; Red Hat RHCSA and RHCE; Redis Certified Developer; Redis University RU101, RU202 and RU204; Neo4j Professional. <a href="https://www.credly.com/users/kharthigeyan-satyamurthy/badges">See them on Credly</a>.</p>
 </section>
 
-<section>
-  <h2>Education</h2>
-  <p><strong>B.Tech, Electronics and Communication Engineering</strong><br>
-  <span class="small">Amrita Vishwa Vidyapeetham, Coimbatore · 2006 – 2010</span></p>
+<section class="edu" aria-labelledby="h-edu">
+  <h2 id="h-edu">Education</h2>
+  <h3>B.Tech, Electronics and Communication Engineering</h3>
+  <p>Amrita Vishwa Vidyapeetham, Coimbatore, 2006 to 2010</p>
 </section>
+</main>
 
-<footer>Last updated December 2026 · <a href="https://www.linkedin.com/in/kharthigeyan/">Full profile on LinkedIn</a> · Use your browser's Print for a PDF copy.</footer>
+<footer>Last updated December 2026. <a href="https://www.linkedin.com/in/kharthigeyan/">Full profile on LinkedIn</a>. Use your browser's Print for a PDF copy.</footer>
 
 </div>
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 </body>
 </html>
